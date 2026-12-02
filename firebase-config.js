@@ -14,5 +14,11 @@ const firebaseConfig = {
   appId: "1:322543261648:web:d49c0e3b20f2b9db7d0bd5"
 };
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+// Halaman yang memakai login (pendaftar dan pemanggil) memberi nama
+// sendiri lewat window.NAMA_APP. Dengan begitu, dua akun admin bisa
+// login bersamaan di satu browser tanpa saling mengeluarkan.
+// Halaman layar (tanpa login) memakai app biasa.
+const fbApp = window.NAMA_APP
+  ? firebase.initializeApp(firebaseConfig, window.NAMA_APP)
+  : firebase.initializeApp(firebaseConfig);
+const db = fbApp.database();

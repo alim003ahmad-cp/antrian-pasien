@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Pendaftar - Antrian Puskesmas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Halaman Admin Pendaftar: login dulu, lalu panel kerja -->
+  <div class="page">
+    <div id="gate" class="card">
+      <h1>🔒 Login Admin Pendaftar</h1>
+      <p class="muted">Masuk untuk membuka halaman Admin Pendaftar. Satu akun hanya bisa aktif di satu perangkat.</p>
+      <label for="username">Username</label>
+      <input id="username" placeholder="pendaftar" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="loginBtn" class="btn">Masuk</button>
+      <p id="loginErr" class="error"></p>
+    </div>
+
+    <main id="app" class="card wide" style="display:none"></main>
+  </div>
+
+  <!-- Area untuk mencetak kertas antrian (tersembunyi di layar, tampil saat dicetak) -->
+  <div id="cetak"></div>
+
+  <script>window.NAMA_APP = "pendaftar";</script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="common.js"></script>
+  <script src="pendaftar.js"></script>
+</body>
+</html>
