@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "antrian": {
+      ".read": "auth != null && auth.token.email === 'admin@puskesmas-admin.com'",
+      "$tgl": {
+        "$poli": {
+          "$id": {
+            ".read": true,
+            ".write": "(auth != null && auth.token.email === 'admin@puskesmas-admin.com') || (!data.exists() && newData.exists() && newData.child('status').val() === 'menunggu' && ((now + 28800000) % 86400000) >= 21600000 && ((now + 28800000) % 86400000) < 64800000)",
+            ".validate": "newData.hasChildren(['nomor', 'nama', 'keluhan', 'poli', 'status', 'dibuat'])",
+            "nomor": { ".validate": "newData.isNumber() && newData.val() >= 1" },
+            "nama": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 50" },
+            "keluhan": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300" },
+            "poli": { ".validate": "newData.val() === $poli" },
+            "status": { ".validate": "newData.val() === 'menunggu' || newData.val() === 'dipanggil' || newData.val() === 'selesai' || newData.val() === 'dilewati'" },
+            "dibuat": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "counter": {
+      "$tgl": {
+        ".read": true,
+        "$poli": {
+          ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1) && ((now + 28800000) % 86400000) >= 21600000 && ((now + 28800000) % 86400000) < 64800000"
+        }
+      }
+    },
+    "panggil": {
+      "$tgl": {
+        ".read": true,
+        "$poli": {
+          ".write": "auth != null && auth.token.email === 'admin@puskesmas-admin.com'"
+        }
+      }
+    }
+  }
+}

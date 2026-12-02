@@ -1,0 +1,107 @@
+/* style.css - tampilan halaman pasien dan admin */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: linear-gradient(160deg, #0f766e, #115e59 55%, #134e4a);
+}
+
+.page { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 22px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.card.wide { max-width: 1100px; }
+
+h1 { margin: 0 0 8px; font-size: 1.5rem; }
+h2 { margin: 0 0 4px; font-size: 1.2rem; }
+h3 { margin: 0; font-size: 1.1rem; }
+.muted { color: #6b7280; font-size: .9rem; }
+.error { color: #b91c1c; font-size: .92rem; min-height: 1.2em; margin: 6px 0; }
+
+label { display: block; margin-top: 12px; font-weight: 600; font-size: .95rem; }
+input, select, textarea {
+  width: 100%;
+  margin: 6px 0;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+}
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #0f766e; }
+
+.btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #0f766e;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { background: #115e59; }
+.btn:disabled { background: #9ca3af; color: #fff; cursor: not-allowed; }
+.btn.ghost { color: #374151; background: #f3f4f6; border: 1px solid #d1d5db; }
+.btn.ghost:hover { background: #e5e7eb; }
+.btn.ghost:disabled { color: #9ca3af; background: #f3f4f6; }
+.btn.green { background: #15803d; }
+.btn.green:hover { background: #166534; }
+.btn.green:disabled { background: #9ca3af; }
+.btn.small { width: auto; padding: 9px 14px; font-size: .9rem; margin-top: 0; }
+
+/* Tiket pasien */
+.ticket { margin: 12px 0; padding: 18px; text-align: center; background: #ecfdf5; border: 2px dashed #0f766e; border-radius: 16px; }
+.bignum { margin: 4px 0 10px; font-size: 3.2rem; font-weight: 800; letter-spacing: 2px; color: #0f766e; }
+.badge { display: inline-block; padding: 5px 14px; font-weight: 700; border-radius: 99px; }
+.badge.wait { color: #92400e; background: #fef3c7; }
+.badge.ok { color: #166534; background: #dcfce7; }
+.badge.done { color: #374151; background: #e5e7eb; }
+.callbanner { margin: 12px 0; padding: 14px; font-weight: 700; text-align: center; color: #166534; background: #dcfce7; border-radius: 12px; }
+.callbanner.err { color: #991b1b; background: #fee2e2; }
+.infobox { margin: 12px 0; padding: 12px 14px; line-height: 1.6; background: #f3f4f6; border-radius: 12px; }
+.peringatan { margin: 12px 0; padding: 12px 14px; line-height: 1.6; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; }
+.detail { display: grid; grid-template-columns: 110px 1fr; gap: 8px 10px; margin: 14px 0; }
+.detail dt { color: #6b7280; }
+.detail dd { margin: 0; font-weight: 600; word-break: break-word; }
+
+/* Papan antrian (halaman pasien) */
+.boardgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.boarditem { padding: 12px; text-align: center; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; }
+.bname { font-size: .9rem; font-weight: 600; }
+.bcall { margin: 4px 0; font-size: 1.6rem; font-weight: 800; color: #0f766e; }
+
+/* Panel admin */
+.ophead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.userbar { display: flex; align-items: center; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.poli { padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; }
+.poli-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.kode { display: inline-block; min-width: 30px; padding: 3px 9px; text-align: center; font-weight: 800; color: #fff; background: #0f766e; border-radius: 8px; }
+.now { padding: 12px; text-align: center; background: #dcfce7; border-radius: 12px; }
+.now.empty { color: #6b7280; background: #f3f4f6; }
+.nownum { font-size: 2.2rem; font-weight: 800; color: #166534; }
+.stats { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0; font-size: .92rem; }
+.stats b { font-size: 1.1rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts .btn.green { flex: 1 1 100%; margin-top: 0; }
+.queue { margin-top: 14px; max-height: 240px; overflow-y: auto; }
+.qtitle { margin-bottom: 6px; font-weight: 700; font-size: .9rem; }
+.qrow { display: flex; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; }
+.qno { min-width: 58px; font-weight: 800; color: #0f766e; }
+.qempty { padding: 6px 0; }
